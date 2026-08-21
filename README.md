@@ -1,48 +1,38 @@
-haproxy
-========
+# ansible-haproxy
 
-Installs and configures [HAProxy 1.5](http://www.haproxy.org/).
+Ansible role that installs and configures HAProxy on CentOS, Debian, Ubuntu, and Alpine. See
+[AGENTS.md](AGENTS.md) for how the role is structured and the commands that build and test it.
 
-Versions
---------
+## Versions
 
-**WARNING:** This is the README for the `master` branch, which tracks the development of version 2 and targets Ansible 2.x. This branch is under active development and will include breaking changes.
+**WARNING:** This README describes the `master` branch, which tracks the development of
+version 2 and targets Ansible 2.x. This branch is under active development and includes
+breaking changes.
 
-The **last release** in the 1.x series is [1.2.0](https://github.com/devops-coop/ansible-haproxy/tree/v1.2.0).
+The last release in the 1.x series is
+[1.2.0](https://github.com/devops-coop/ansible-haproxy/tree/v1.2.0).
 
-Features
---------
+## Features
 
-* Supports Alpine, CentOS, Debian, and Ubuntu.
-* Installs HAProxy 1.5 from official repositories on Debian and Ubuntu.
-* Installs EPEL repository on CentOS.
+- Supports Alpine, CentOS, Debian, and Ubuntu.
+- Installs HAProxy 1.5 from official repositories on Debian and Ubuntu.
+- Installs the EPEL repository on CentOS.
 
-Role Variables
---------------
+## Role variables
 
-* `haproxy_global`
+- `haproxy_global` — global HAProxy settings.
+- `haproxy_defaults` — default settings for frontends, backends, and listen proxies.
+- `haproxy_resolvers` — a list of HAProxy resolvers.
+- `haproxy_backends` — a list of HAProxy backends.
+- `haproxy_frontends` — a list of HAProxy frontends.
+- `haproxy_listen` — a list of listen proxies.
+- `haproxy_userlists` — a list of HAProxy userlists (for HTTP basic auth ACLs).
 
-    Global HAProxy settings.
-* `haproxy_defaults`
+See [`defaults/main.yml`](defaults/main.yml) for the full set of configurable defaults and
+[`vars/default.yml`](vars/default.yml) for a commented reference of every option each section
+template understands.
 
-    Default settings for frontends, backends, and listen proxies.
-* `haproxy_resolvers`
-
-    A list of HAProxy resolvers.
-* `haproxy_backends`
-
-    A list of HAProxy backends.
-* `haproxy_frontends`
-
-    A list of HAProxy frontends.
-* `haproxy_listen`
-
-    A list of listen proxies.
-
-See [`vars/main.yml`](vars/main.yml) for a complete list of configurable .
-
-Example
--------
+## Example
 
 ```yaml
 - hosts: loadbalancers
@@ -68,7 +58,16 @@ Example
              ip: '192.168.1.100'
 ```
 
-License
--------
+## Testing
+
+The role ships Test Kitchen + serverspec scenarios. Run `bundle install` once, then
+`bundle exec kitchen test` — see [AGENTS.md#commands](AGENTS.md#commands) for the individual
+converge/verify/destroy steps.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
 
 Apache v2
