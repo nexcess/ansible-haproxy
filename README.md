@@ -29,7 +29,7 @@ The last release in the 1.x series is
 - `haproxy_userlists` — a list of HAProxy userlists (for HTTP basic auth ACLs).
 
 See [`defaults/main.yml`](defaults/main.yml) for the full set of configurable defaults and
-[`vars/default.yml`](vars/default.yml) for a commented reference of every option each section
+[`vars/main.yml`](vars/main.yml) for a commented reference of every option each section
 template understands.
 
 ## Example

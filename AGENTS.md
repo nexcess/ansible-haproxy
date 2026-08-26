@@ -40,8 +40,8 @@ test/integration/default/
   default.yml                 # Test Kitchen playbook: exercises the role with a sample frontend/backend
   serverspec/                  # Asserts the haproxy service is enabled and running
 vars/
-  main.yml                    # Auto-loaded internal vars (package name, config paths) behind the defaults/ layer
-  default.yml                  # Fallback loaded by install.yml's with_first_found; a commented-out reference of every available option, not live config
+  main.yml                    # Auto-loaded by Ansible; sets only `empty: true` — the rest is a commented-out reference of every available option, not live config
+  default.yml                  # The live config: loaded by install.yml's with_first_found, defines the `_haproxy_*` values defaults/main.yml consumes
 .kitchen.yml, Gemfile, Gemfile.lock, .ruby-version  # Test Kitchen + serverspec toolchain and its pinned Ruby/gem versions
 .bumpversion.cfg            # Release version/tag bump config
 Makefile                     # Regenerates AUTHORS from git history
@@ -71,14 +71,16 @@ make AUTHORS
 
 ## Conventions
 
-- `vars/main.yml` is loaded automatically by Ansible's role variable precedence and supplies
-  the internal `_haproxy_*` values that `defaults/main.yml` references. `vars/default.yml` is
-  a separate, explicit fallback (`with_first_found` in `tasks/install.yml`, tried after
-  `{{ ansible_distribution }}.yml` / `{{ ansible_os_family }}.yml`) — no distro-specific
-  override file exists today, so `default.yml` is always what loads, and it intentionally sets
-  only `empty: true`; the rest of the file is a commented-out reference of every variable the
-  templates understand, not active config. Add a `<Distribution>.yml` file here if a distro
-  ever needs its own package name or paths.
+- `vars/default.yml` is the live config: it's loaded by `tasks/install.yml`'s
+  `with_first_found` (tried after `{{ ansible_distribution }}.yml` / `{{ ansible_os_family }}.yml`,
+  neither of which exists today, so `default.yml` is always what loads) and defines the
+  internal `_haproxy_*` values (`_haproxy_etc_prefix`, `_haproxy_config_dir`,
+  `_haproxy_config_file`, `_haproxy_package_name`, `_haproxy_extra_packages`) that
+  `defaults/main.yml` references. `vars/main.yml`, by contrast, is auto-loaded by Ansible's
+  role variable precedence but intentionally sets only `empty: true` — the rest of the file
+  is a commented-out reference of every variable the templates understand, not active config.
+  Add a `<Distribution>.yml` file in `vars/` if a distro ever needs its own package name or
+  paths.
 - Section variables (`haproxy_frontends`, `haproxy_backends`, `haproxy_listen`,
   `haproxy_resolvers`, `haproxy_userlists`) are each rendered to their own fragment directory,
   and `configure.yml` deletes any fragment file whose name no longer matches an entry in the
